@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.6](https://github.com/joshka/chatgpt-panic-hook/compare/v0.1.5...v0.1.6) - 2026-12-17
+
+### Other
+
+- Wait a week before using new releases and lock GitHub Actions ([#15](https://github.com/joshka/chatgpt-panic-hook/pull/15))
+
 ## [0.1.5](https://github.com/joshka/chatgpt-panic-hook/compare/v0.1.4...v0.1.5) - 2026-07-23
 
 ### Other
