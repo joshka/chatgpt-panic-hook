@@ -54,9 +54,11 @@ jobs:
         run: cargo test --all-targets --all-features --locked
 
   # Not a required check: macOS runners are often unavailable, so this job may never start. It is
-  # separate from the test matrix so that `required` below doesn't depend on it.
+  # separate from the test matrix so that `required` below doesn't depend on it, and it only runs on
+  # pull requests so that release-plz.yml, which calls this workflow, doesn't wait for it.
   test-macos:
     name: Test (macos-latest)
+    if: github.event_name == 'pull_request'
     runs-on: macos-latest
     steps:
       - name: Checkout repository
