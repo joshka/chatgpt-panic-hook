@@ -60,10 +60,11 @@ jobs:
 
   # Not a required check: macOS runners are often unavailable, so this job may never start. It is
   # separate from the test matrix so that `required` below doesn't depend on it, and it only runs on
-  # pull requests so that release-plz.yml, which calls this workflow, doesn't wait for it.
+  # pull requests so that release-plz.yml, which calls this workflow, doesn't wait for it. Renovate
+  # waits for every check before merging, so its pull requests skip this job.
   test-macos:
     name: Test (macos-latest)
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'renovate[bot]'
     runs-on: macos-latest
     steps:
       - name: Checkout repository
